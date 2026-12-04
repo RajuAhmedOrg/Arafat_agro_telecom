@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আরাফাত এগ্রো বিতান ও টেলিকম</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --font-scale: 1;
+      --bg-primary: #f0fdf4;
+      --bg-card: #ffffff;
+      --bg-soft: #dcfce7;
+      --text-main: #14532d;
+      --text-body: #1f2937;
+      --text-muted: #4b5563;
+      --border-color: #bbf7d0;
+      --header-bg: #15803d;
+      --header-text: #ffffff;
+      --accent-bg: #16a34a;
+      --accent-hover: #15803d;
+      --accent-text: #ffffff;
+    }
+
+    body.theme-light {
+      --bg-primary: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text-main: #0f172a;
+      --text-body: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --header-bg: #0f172a;
+      --header-text: #ffffff;
+      --accent-bg: #16a34a;
+      --accent-hover: #15803d;
+      --accent-text: #ffffff;
+    }
+
+    body.theme-dark {
+      --bg-primary: #0b1120;
+      --bg-card: #1e293b;
+      --bg-soft: #0f172a;
+      --text-main: #4ade80;
+      --text-body: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --header-bg: #064e3b;
+      --header-text: #ecfdf5;
+      --accent-bg: #22c55e;
+      --accent-hover: #16a34a;
+      --accent-text: #052e16;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-body);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-header {
+      background-color: var(--header-bg);
+      color: var(--header-text);
+    }
+
+    .app-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-body);
+    }
+
+    .app-soft {
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .text-title {
+      color: var(--text-main);
+    }
+
+    .text-muted-custom {
+      color: var(--text-muted);
+    }
+
+    .border-custom {
+      border-color: var(--border-color);
+    }
+
+    .btn-accent {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="theme-green min-h-screen pb-24 md:pb-10">
+
+  <!-- ==================== TOP STICKY HEADER ==================== -->
+  <header class="app-header sticky top-0 z-40 shadow-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <!-- Left: Hamburger Menu Button -->
+      <button id="openMenuBtn" type="button" aria-label="মেনু খুলুন" class="w-11 h-11 rounded-xl hover:bg-white/15 active:scale-95 transition flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+
+      <!-- Center: Shop Title & Live Tagline -->
+      <div onclick="navigateTo('home')" class="cursor-pointer flex flex-col items-center text-center min-w-0 flex-1">
+        <div class="flex items-center gap-1.5 max-w-full">
+          <span class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-seedling text-sm text-emerald-200"></i>
+          </span>
+          <h1 class="text-base sm:text-xl font-bold tracking-tight truncate">
+            আরাফাত এগ্রো বিতান ও টেলিকম
+          </h1>
+        </div>
+        <p class="text-[11px] opacity-90 leading-none mt-0.5 truncate">
+          কৃষি উপকরণ, পরামর্শ ও ডিজিটাল সেবা কেন্দ্র
+        </p>
+      </div>
+
+      <!-- Right: Icon-Only Gear Button (Strictly NO text on Gear) -->
+      <button id="openGearBtn" type="button" aria-label="সেটিংস" class="w-11 h-11 rounded-xl hover:bg-white/15 active:scale-95 transition flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-gear text-xl transition-transform duration-300 hover:rotate-45"></i>
+      </button>
+    </div>
+
+    <!-- Desktop Navigation Bar (Clean Visitor Navigation Only) -->
+    <nav class="hidden md:block border-t border-white/15 bg-black/10">
+      <div class="max-w-5xl mx-auto px-5 py-2 flex items-center justify-center gap-3 text-sm font-semibold">
+        <button type="button" onclick="navigateTo('home')" class="nav-link px-3.5 py-1.5 rounded-lg hover:bg-white/15 transition">হোম</button>
+        <button type="button" onclick="navigateTo('agro')" class="nav-link px-3.5 py-1.5 rounded-lg hover:bg-white/15 transition">আরাফাত এগ্রো বিতান</button>
+        <button type="button" onclick="navigateTo('telecom')" class="nav-link px-3.5 py-1.5 rounded-lg hover:bg-white/15 transition">আরাফাত টেলিকম</button>
+        <button type="button" onclick="navigateTo('advice')" class="nav-link px-3.5 py-1.5 rounded-lg hover:bg-white/15 transition">কৃষি পরামর্শ</button>
+        <button type="button" onclick="navigateTo('contact')" class="nav-link px-3.5 py-1.5 rounded-lg hover:bg-white/15 transition">যোগাযোগ</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== LIVE STATUS, REFRESH & NOTICE BAR ==================== -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-5 pt-3 space-y-2.5">
+    <!-- Visitor-Safe Live Status & Refresh Bar (NO Database Config Button) -->
+    <div class="app-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-2 text-xs sm:text-sm min-w-0">
+        <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
+        <span id="syncStatusText" class="font-medium truncate">সর্বশেষ বাজার দর ও তথ্য সক্রিয়</span>
+      </div>
+      <button id="refreshDataBtn" type="button" onclick="syncAllFromSheet(true)" class="btn-accent px-3.5 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 shrink-0 shadow-xs active:scale-95 transition">
+        <i id="refreshIcon" class="fa-solid fa-rotate"></i>
+        <span>রিফ্রেশ</span>
+      </button>
+    </div>
+
+    <!-- Urgent Notice Banner -->
+    <div id="shopNoticeBanner" class="app-soft border border-custom rounded-2xl px-3.5 py-2.5 flex items-start justify-between gap-2.5 text-xs sm:text-sm">
+      <div class="flex items-start gap-2.5">
+        <i class="fa-solid fa-bullhorn text-emerald-600 mt-0.5 shrink-0"></i>
+        <p id="shopNoticeText" class="font-medium leading-relaxed">
+          স্বাগতম! আমাদের দোকানে ন্যায্য মূল্যে সার, উন্নত জাতের ধান-ভুট্টা ও সবজি বীজ, কীটনাশক এবং বিকাশ-নগদ-রকেট-উপায় ও বিদ্যুৎ বিল সেবা পাওয়া যায়।
+        </p>
+      </div>
+      <button type="button" onclick="document.getElementById('shopNoticeBanner').classList.add('hidden')" aria-label="বিজ্ঞপ্তি বন্ধ করুন" class="text-muted-custom hover:text-title p-1 shrink-0">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Global Quick Search Bar -->
+    <div class="relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-custom text-sm"></i>
+      <input
+        id="globalSearchInput"
+        type="text"
+        oninput="handleGlobalSearch(this.value)"
+        placeholder="সার, ধান/ভুট্টা/সবজি বীজ, কীটনাশক বা রোগের নাম খুঁজুন..."
+        class="app-card w-full pl-10 pr-10 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
+      />
+      <button id="clearSearchBtn" type="button" onclick="clearGlobalSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted-custom hover:text-red-500 p-1">
+        <i class="fa-solid fa-circle-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-4 space-y-6">
+
+    <!-- Search Results Section -->
+    <section id="searchResultsSection" class="hidden space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-bold text-title flex items-center gap-2">
+          <i class="fa-solid fa-filter"></i>
+          <span>খোঁজার ফলাফল (<span id="searchCount">0</span>)</span>
+        </h2>
+        <button type="button" onclick="clearGlobalSearch()" class="text-xs font-bold text-red-600 hover:underline">খোঁজা বন্ধ করুন</button>
+      </div>
+      <div id="searchResultsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- SECTION 1: আরাফাত এগ্রো বিতান -->
+    <section id="agroSection" class="space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-title flex items-center gap-2">
+            <i class="fa-solid fa-wheat-awn text-emerald-600"></i>
+            <span>আরাফাত এগ্রো বিতান</span>
+          </h2>
+          <p class="text-xs text-muted-custom">বীজ, সার, কীটনাশক ও ফসলের রোগ-সমাধান</p>
+        </div>
+        <button id="agroBackBtn" type="button" onclick="selectAgroCategory('all')" class="hidden px-3 py-1.5 rounded-xl app-card text-xs font-bold text-title shadow-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>সব ক্যাটাগরি</span>
+        </button>
+      </div>
+
+      <!-- 6 Main Agro Category Cards -->
+      <div id="agroCategoryGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+        <button type="button" onclick="selectAgroCategory('fertilizers')" data-cat="fertilizers" class="agro-cat-card app-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:shadow-md active:scale-95 transition">
+          <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-sack-xmark"></i>
+          </span>
+          <span class="text-xs sm:text-sm font-bold leading-tight">সার</span>
+        </button>
+
+        <button type="button" onclick="selectAgroCategory('riceSeeds')" data-cat="riceSeeds" class="agro-cat-card app-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:shadow-md active:scale-95 transition">
+          <span class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-seedling"></i>
+          </span>
+          <span class="text-xs sm:text-sm font-bold leading-tight">ধান বীজ</span>
+        </button>
+
+        <button type="button" onclick="selectAgroCategory('cornSeeds')" data-cat="cornSeeds" class="agro-cat-card app-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:shadow-md active:scale-95 transition">
+          <span class="w-11 h-11 rounded-2xl bg-yellow-500/15 text-yellow-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-spa"></i>
+          </span>
+          <span class="text-xs sm:text-sm font-bold leading-tight">ভুট্টা বীজ</span>
+        </button>
+
+        <button type="button" onclick="selectAgroCategory('vegSeeds')" data-cat="vegSeeds" class="agro-cat-card app-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:shadow-md active:scale-95 transition">
+          <span class="w-11 h-11 rounded-2xl bg-lime-500/15 text-lime-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-carrot"></i>
+          </span>
+          <span class="text-xs sm:text-sm font-bold leading-tight">সবজি বীজ</span>
+        </button>
+
+        <button type="button" onclick="selectAgroCategory('pesticides')" data-cat="pesticides" class="agro-cat-card app-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:shadow-md active:scale-95 transition">
+          <span class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-spray-can-sparkles"></i>
+          </span>
+          <span class="text-xs sm:text-sm font-bold leading-tight">কীটনাশক</span>
+        </button>
+
+        <button type="button" onclick="selectAgroCategory('advice')" data-cat="advice" class="agro-cat-card app-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:shadow-md active:scale-95 transition">
+          <span class="w-11 h-11 rounded-2xl bg-teal-500/15 text-teal-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-stethoscope"></i>
+          </span>
+          <span class="text-xs sm:text-sm font-bold leading-tight">কৃষি পরামর্শ</span>
+        </button>
+      </div>
+
+      <!-- Horizontal Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" onclick="selectAgroCategory('all')" data-pill="all" class="agro-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition btn-accent">সব পণ্য ও পরামর্শ</button>
+        <button type="button" onclick="selectAgroCategory('fertilizers')" data-pill="fertilizers" class="agro-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition app-card">সার (কেজি দর)</button>
+        <button type="button" onclick="selectAgroCategory('riceSeeds')" data-pill="riceSeeds" class="agro-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition app-card">ধান বীজ</button>
+        <button type="button" onclick="selectAgroCategory('cornSeeds')" data-pill="cornSeeds" class="agro-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition app-card">ভুট্টা বীজ</button>
+        <button type="button" onclick="selectAgroCategory('vegSeeds')" data-pill="vegSeeds" class="agro-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition app-card">শাক-সবজির বীজ</button>
+        <button type="button" onclick="selectAgroCategory('pesticides')" data-pill="pesticides" class="agro-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition app-card">কীটনাশক</button>
+        <button type="button" onclick="selectAgroCategory('advice')" data-pill="advice" class="agro-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition app-card">কৃষি পরামর্শ</button>
+      </div>
+
+      <!-- Dynamic Agro Content Container -->
+      <div id="agroDynamicContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- SECTION 2: আরাফাত টেলিকম -->
+    <section id="telecomSection" class="space-y-3 pt-2">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-title flex items-center gap-2">
+          <i class="fa-solid fa-tower-cell text-sky-600"></i>
+          <span>আরাফাত টেলিকম</span>
+        </h2>
+        <p class="text-xs text-muted-custom">বিদ্যুৎ বিল, মোবাইল ব্যাংকিং (বিকাশ, নগদ, রকেট, উপায়), সিম বিক্রয় ও অনলাইন সেবা</p>
+      </div>
+
+      <div id="telecomServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- SECTION 3: সরাসরি যোগাযোগ করুন -->
+    <section id="contactSection" class="app-card rounded-3xl p-4 sm:p-5 space-y-3 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-title flex items-center gap-2">
+            <i class="fa-solid fa-headset text-emerald-600"></i>
+            <span>যোগাযোগ করুন</span>
+          </h2>
+          <p class="text-xs text-muted-custom">পণ্য অর্ডার, দর যাচাই বা যেকোনো সেবায় সরাসরি যুক্ত হোন</p>
+        </div>
+        <span id="displayPhoneBadge" class="text-xs font-bold app-soft px-3 py-1 rounded-full">01700-000000</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <a id="btnCall" href="tel:01700000000" class="min-h-[48px] rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+          <i class="fa-solid fa-phone"></i>
+          <span>সরাসরি ফোন</span>
+        </a>
+        <a id="btnSms" href="sms:01700000000" class="min-h-[48px] rounded-2xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+          <i class="fa-solid fa-comment-sms"></i>
+          <span>মেসেজ (SMS)</span>
+        </a>
+        <a id="btnWhatsapp" href="https://wa.me/8801700000000" target="_blank" rel="noopener" class="min-h-[48px] rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>হোয়াটসঅ্যাপ</span>
+        </a>
+        <a id="btnMessenger" href="https://m.me/" target="_blank" rel="noopener" class="min-h-[48px] rounded-2xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+          <i class="fa-brands fa-facebook-messenger text-lg"></i>
+          <span>মেসেঞ্জার</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 app-card border-t border-custom shadow-lg">
+    <div class="grid grid-cols-5 h-16">
+      <button type="button" onclick="navigateTo('home')" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-title" data-target="home">
+        <i class="fa-solid fa-house text-base"></i>
+        <span>হোম</span>
+      </button>
+      <button type="button" onclick="navigateTo('agro')" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-custom" data-target="agro">
+        <i class="fa-solid fa-seedling text-base"></i>
+        <span>এগ্রো</span>
+      </button>
+      <button type="button" onclick="navigateTo('telecom')" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-custom" data-target="telecom">
+        <i class="fa-solid fa-mobile-screen-button text-base"></i>
+        <span>টেলিকম</span>
+      </button>
+      <button type="button" onclick="navigateTo('advice')" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-custom" data-target="advice">
+        <i class="fa-solid fa-stethoscope text-base"></i>
+        <span>পরামর্শ</span>
+      </button>
+      <button type="button" onclick="navigateTo('contact')" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-custom" data-target="contact">
+        <i class="fa-solid fa-phone-volume text-base"></i>
+        <span>যোগাযোগ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== LEFT SLIDE-OUT MENU DRAWER (Visitor-Only) ==================== -->
+  <div id="menuDrawerOverlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs" onclick="if(event.target===this) closeMenuDrawer()">
+    <aside class="app-card w-72 max-w-[82vw] h-full p-5 flex flex-col justify-between shadow-2xl">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-custom">
+          <div class="flex items-center gap-2">
+            <span class="w-9 h-9 rounded-xl btn-accent flex items-center justify-center">
+              <i class="fa-solid fa-leaf"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-sm text-title leading-tight">আরাফাত এগ্রো বিতান</h3>
+              <p class="text-[11px] text-muted-custom">ও টেলিকম সেবা</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeMenuDrawer()" class="w-9 h-9 rounded-xl app-soft flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <nav class="space-y-1.5 text-sm font-semibold">
+          <button type="button" onclick="navigateTo('home'); closeMenuDrawer();" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/10 text-left transition">
+            <i class="fa-solid fa-house w-5 text-emerald-600"></i>
+            <span>হোম</span>
+          </button>
+          <button type="button" onclick="navigateTo('agro'); closeMenuDrawer();" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/10 text-left transition">
+            <i class="fa-solid fa-wheat-awn w-5 text-emerald-600"></i>
+            <span>আরাফাত এগ্রো বিতান</span>
+          </button>
+          <button type="button" onclick="navigateTo('telecom'); closeMenuDrawer();" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/10 text-left transition">
+            <i class="fa-solid fa-tower-cell w-5 text-sky-600"></i>
+            <span>আরাফাত টেলিকম</span>
+          </button>
+          <button type="button" onclick="navigateTo('advice'); closeMenuDrawer();" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/10 text-left transition">
+            <i class="fa-solid fa-stethoscope w-5 text-teal-600"></i>
+            <span>কৃষি পরামর্শ</span>
+          </button>
+          <button type="button" onclick="navigateTo('contact'); closeMenuDrawer();" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/10 text-left transition">
+            <i class="fa-solid fa-phone-volume w-5 text-emerald-600"></i>
+            <span>যোগাযোগ</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="text-[11px] text-muted-custom text-center pt-3 border-t border-custom">
+        আরাফাত এগ্রো বিতান ও টেলিকম
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== RIGHT GEAR SETTINGS DRAWER (Theme, Font, টুকিটাকি) ==================== -->
+  <div id="gearDrawerOverlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex justify-end" onclick="if(event.target===this) closeGearDrawer()">
+    <aside class="app-card w-80 max-w-[90vw] h-full p-5 overflow-y-auto flex flex-col justify-between gap-6 shadow-2xl">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-custom">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-gear text-emerald-600 text-lg"></i>
+            <h3 class="font-bold text-base text-title">সেটিংস ও টুকিটাকি</h3>
+          </div>
+          <button type="button" onclick="closeGearDrawer()" class="w-9 h-9 rounded-xl app-soft flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- 1. Theme Switcher -->
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-muted-custom uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-palette"></i> থিম পরিবর্তন করুন
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="applyTheme('green')" id="themeBtn-green" class="theme-choice p-2.5 rounded-xl border border-custom text-xs font-bold flex flex-col items-center gap-1 transition">
+              <span class="w-5 h-5 rounded-full bg-emerald-600 inline-block"></span>
+              <span>সবুজ কৃষি</span>
+            </button>
+            <button type="button" onclick="applyTheme('light')" id="themeBtn-light" class="theme-choice p-2.5 rounded-xl border border-custom text-xs font-bold flex flex-col items-center gap-1 transition">
+              <span class="w-5 h-5 rounded-full bg-slate-200 border border-slate-400 inline-block"></span>
+              <span>লাইট মোড</span>
+            </button>
+            <button type="button" onclick="applyTheme('dark')" id="themeBtn-dark" class="theme-choice p-2.5 rounded-xl border border-custom text-xs font-bold flex flex-col items-center gap-1 transition">
+              <span class="w-5 h-5 rounded-full bg-slate-900 border border-slate-600 inline-block"></span>
+              <span>ডার্ক মোড</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Font Size Selector -->
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-muted-custom uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-text-height"></i> লেখার আকার
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="applyFontScale(0.92, 'small')" id="fontBtn-small" class="font-choice py-2 rounded-xl border border-custom text-xs font-bold transition">ছোট</button>
+            <button type="button" onclick="applyFontScale(1, 'medium')" id="fontBtn-medium" class="font-choice py-2 rounded-xl border border-custom text-xs font-bold transition">মাঝারি</button>
+            <button type="button" onclick="applyFontScale(1.12, 'large')" id="fontBtn-large" class="font-choice py-2 rounded-xl border border-custom text-xs font-bold transition">বড়</button>
+          </div>
+        </div>
+
+        <!-- 3. টুকিটাকি সুবিধা (Quick Kg * Rate Calculator & Personal Notes) -->
+        <div class="space-y-3 pt-2 border-t border-custom">
+          <label class="text-xs font-bold text-muted-custom uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-toolbox"></i> টুকিটাকি সুবিধা
+          </label>
+
+          <!-- Quick Kg * Rate Calculator -->
+          <div class="app-soft rounded-2xl p-3 space-y-2 border border-custom">
+            <p class="text-xs font-bold text-title flex items-center gap-1.5">
+              <i class="fa-solid fa-calculator"></i> দ্রুত কেজি ও দর হিসাব
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="calcQty" type="number" step="any" oninput="calculateQuickTotal()" placeholder="পরিমাণ (কেজি)" class="app-card px-2.5 py-2 rounded-xl text-xs focus:outline-none" />
+              <input id="calcRate" type="number" step="any" oninput="calculateQuickTotal()" placeholder="প্রতি কেজি দর" class="app-card px-2.5 py-2 rounded-xl text-xs focus:outline-none" />
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold pt-1">
+              <span>মোট টাকা:</span>
+              <span id="calcTotalResult" class="text-sm text-emerald-600">০.০০ টাকা</span>
+            </div>
+          </div>
+
+          <!-- Personal Quick Notes / Checklist -->
+          <div class="app-soft rounded-2xl p-3 space-y-2 border border-custom">
+            <p class="text-xs font-bold text-title flex items-center gap-1.5">
+              <i class="fa-solid fa-list-check"></i> ব্যক্তিগত নোট / তালিকা
+            </p>
+            <div class="flex gap-1.5">
+              <input id="quickNoteInput" type="text" onkeydown="if(event.key==='Enter') addQuickNote()" placeholder="নোট লিখুন (যেমন: ইউরিয়া ৫ কেজি)" class="app-card flex-1 px-2.5 py-2 rounded-xl text-xs focus:outline-none" />
+              <button type="button" onclick="addQuickNote()" class="btn-accent px-3 rounded-xl font-bold text-xs">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+            <ul id="quickNotesList" class="space-y-1.5 max-h-40 overflow-y-auto pt-1"></ul>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="resetPersonalSettings()" class="w-full py-2.5 rounded-xl border border-red-300 text-red-600 hover:bg-red-500/10 text-xs font-bold transition">
+        সেটিংস ও নোট রিসেট করুন
+      </button>
+    </aside>
+  </div>
+
+  <!-- ==================== DETAIL / USAGE MODAL ==================== -->
+  <div id="detailModalOverlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeDetailModal()">
+    <div class="app-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-custom">
+        <div>
+          <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold app-soft mb-1">বিস্তারিত তথ্য</span>
+          <h3 id="modalTitle" class="text-lg font-bold text-title">পণ্যের নাম</h3>
+          <p id="modalSubtitle" class="text-xs text-muted-custom"></p>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="w-9 h-9 rounded-xl app-soft flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="modalBody" class="space-y-3 text-sm leading-relaxed"></div>
+
+      <div class="pt-3 border-t border-custom flex items-center justify-between gap-2">
+        <a id="modalOrderWa" href="#" target="_blank" rel="noopener" class="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-base"></i> হোয়াটসঅ্যাপে জিজ্ঞাসা করুন
+        </a>
+        <button type="button" onclick="closeDetailModal()" class="min-h-[44px] py-2.5 px-4 rounded-xl app-soft font-bold text-xs sm:text-sm">
+          বন্ধ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl">
+    আপডেট হয়েছে!
+  </div>
+
+  <!-- ==================== HIDDEN BACKEND CONFIG & APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * গোপন গুগল শিট ডাটাবেস কনফিগারেশন (শুধুমাত্র মালিক/ডেভেলপারের জন্য)
+     * আপনার Google Sheet থেকে File -> Share -> Publish to web (.csv) করে
+     * প্রতিটি ট্যাবের CSV লিংক নিচের নির্দিষ্ট জায়গায় পেস্ট করুন।
+     * ভিজিটরদের স্ক্রিনে কোনো ডাটাবেস বাটন বা সেটিংস দেখাবে না।
+     * ============================================================================
+     */
+    const SHEET_CONFIG = {
+      sheetId: "1t3FTwA1ervjz0KmhPDT3_HFy_UJguDZNT8xqK4yLZPY", // মূল Google Sheet ID
+      fertilizers: "", // Fertilizers ট্যাবের Published CSV লিংক
+      riceSeeds: "",   // Rice_Seeds ট্যাবের Published CSV লিংক
+      cornSeeds: "",   // Corn_Seeds ট্যাবের Published CSV লিংক
+      vegSeeds: "",    // Veg_Seeds ট্যাবের Published CSV লিংক
+      pesticides: "",  // Pesticides ট্যাবের Published CSV লিংক
+      advice: "",      // Advice ট্যাবের Published CSV লিংক
+      telecom: "",     // Telecom ট্যাবের Published CSV লিংক
+      contact: "",     // Settings_Contact ট্যাবের Published CSV লিংক
+      notice: ""       // জরুরি বিজ্ঞপ্তির আলাদা CSV লিংক (ঐচ্ছিক)
+    };
+
+    const TAB_MAPPING = [
+      { key: "fertilizers", tabName: "Fertilizers" },
+      { key: "riceSeeds", tabName: "Rice_Seeds" },
+      { key: "cornSeeds", tabName: "Corn_Seeds" },
+      { key: "vegSeeds", tabName: "Veg_Seeds" },
+      { key: "pesticides", tabName: "Pesticides" },
+      { key: "advice", tabName: "Advice" },
+      { key: "telecom", tabName: "Telecom" },
+      { key: "contact", tabName: "Settings_Contact" }
+    ];
+
+    // ডিফল্ট বাংলা ডেটা (শিট অফলাইন বা খালি থাকলে স্বয়ংক্রিয়ভাবে ব্যবহৃত হবে)
+    const fallbackData = {
+      Fertilizers: [
+        { Name: "ইউরিয়া সার", Price_Per_Kg: "২৭ টাকা", Status: "মজুদ আছে", Details: "গাছের দ্রুত বৃদ্ধি ও পাতা সবুজ রাখতে ব্যবহৃত হয়। ধান, ভুট্টা ও সবজিতে ২-৩ কিস্তিতে প্রয়োগ করা উত্তম।" },
+        { Name: "টিএসপি (TSP) সার", Price_Per_Kg: "২৭ টাকা", Status: "মজুদ আছে", Details: "শিকড় মজবুত করতে এবং ফুল-ফল ও দানা গঠনে সহায়তা করে। জমি তৈরির শেষ চাষে প্রয়োগ করতে হয়।" },
+        { Name: "ডিএপি (DAP) সার", Price_Per_Kg: "২১ টাকা", Status: "মজুদ আছে", Details: "এতে নাইট্রোজেন ও ফসফরাস উভয়ই থাকে। চারা রোপণের শুরুতে শিকড় ও গাছের সতেজতা বাড়ায়।" },
+        { Name: "এমওপি (MOP / পটাশ)", Price_Per_Kg: "২০ টাকা", Status: "মজুদ আছে", Details: "ফসলের রোগ প্রতিরোধ ক্ষমতা বাড়ায়, কাণ্ড শক্ত করে এবং দানার পুষ্টতা নিশ্চিত করে।" },
+        { Name: "জিপসাম সার", Price_Per_Kg: "১৪ টাকা", Status: "মজুদ আছে", Details: "সালফার ও ক্যালসিয়ামের ঘাটতি পূরণ করে এবং পাতা হলুদ হওয়া রোধ করে।" },
+        { Name: "বোরন ও দস্তা (অনুখাদ্য)", Price_Per_Kg: "১৮০ টাকা", Status: "সীমিত মজুদ", Details: "ধানের চিটা কমাতে ও সবজির ফল ফাটা রোধে বিঘা প্রতি নির্দিষ্ট মাত্রায় প্রয়োগযোগ্য।" }
+      ],
+      Rice_Seeds: [
+        { Variety: "ব্রি ধান-২৮", Unit: "১০ কেজি বস্তা", Price: "৬৫০ টাকা", Details: "বোরো মৌসুমের জনপ্রিয় ও আগাম জাত। জীবনকাল ১৪০-১৪৫ দিন, চাল চিকন ও ভাত ঝরঝরে।" },
+        { Variety: "ব্রি ধান-২৯", Unit: "১০ কেজি বস্তা", Price: "৬৮০ টাকা", Details: "বোরো মৌসুমের উচ্চফলনশীল জাত। সঠিক পরিচর্যায় বিঘা প্রতি ২২-২৫ মণ পর্যন্ত ফলন পাওয়া যায়।" },
+        { Variety: "ব্রি ধান-৮৯", Unit: "১০ কেজি বস্তা", Price: "৭২০ টাকা", Details: "আধুনিক উচ্চফলনশীল বোরো জাত, দানা পুষ্ট এবং রোগবালাই সহনশীল।" },
+        { Variety: "হাইব্রিড হীরা-২", Unit: "১ কেজি প্যাকেট", Price: "৩৮০ টাকা", Details: "অধিক কুশি ও বড় ছড়া বিশিষ্ট হাইব্রিড ধান বীজ। বোরো মৌসুমে বাম্পার ফলনের জন্য উপযোগী।" }
+      ],
+      Corn_Seeds: [
+        { Variety: "পায়োনিয়ার ৩০ভি৯২", Unit: "২ কেজি প্যাকেট", Price: "১,১৫০ টাকা", Soil_Season: "দো-আঁশ ও বেলে দো-আঁশ মাটি • রবি ও খরিপ মৌসুম", Details: "সরিষা বা আলু তোলার পরও চাষযোগ্য। সারি থেকে সারি ৬০ সেমি ও গাছ থেকে গাছ ২৫ সেমি দূরত্বে রোপণ করুন। মোচা বড় ও দানা কমলা রঙের।" },
+        { Variety: "ডিকালব ৯১৬৮", Unit: "২ কেজি প্যাকেট", Price: "১,১২০ টাকা", Soil_Season: "উঁচু ও মাঝারি উঁচু দো-আঁশ মাটি • রবি মৌসুম", Details: "গাছ শক্ত হওয়ায় ঝড়ো বাতাসে সহজে হেলে পড়ে না। দানা ওজনদার ও ফলন অত্যন্ত ভালো।" },
+        { Variety: "এনকে-৪০ (NK-40)", Unit: "২ কেজি প্যাকেট", Price: "১,০৫০ টাকা", Soil_Season: "সব ধরনের উর্বর দো-আঁশ মাটি • কার্তিক-অগ্রহায়ণ", Details: "শীত সহনশীল জাত, মোচার আগা পর্যন্ত দানা ভরাট থাকে এবং বাজার চাহিদা বেশি।" },
+        { Variety: "কাবেরী-৫০", Unit: "২ কেজি প্যাকেট", Price: "১,০২০ টাকা", Soil_Season: "দো-আঁশ ও পলি মাটি • রবি ও খরিপ-১", Details: "অধিক ফলনশীল হাইব্রিড জাত, রোগবালাই কম হয় এবং দানা চকচকে ও পুষ্ট।" }
+      ],
+      Veg_Seeds: [
+        { Name: "হাইব্রিড টমেটো বীজ", Variety: "বিপুল প্লাস", Unit: "১০ গ্রাম", Price: "২২০ টাকা" },
+        { Name: "লাল শাক বীজ", Variety: "বারি লাল শাক-১", Unit: "১০০ গ্রাম", Price: "৮০ টাকা" },
+        { Name: "হাইব্রিড লাউ বীজ", Variety: "ডায়না / মার্টিনা", Unit: "১০ গ্রাম", Price: "১৩০ টাকা" },
+        { Name: "মিষ্টি কুমড়া বীজ", Variety: "সুইটি হাইব্রিড", Unit: "১০ গ্রাম", Price: "১৪০ টাকা" },
+        { Name: "হাইব্রিড মরিচ বীজ", Variety: "বিজলী প্লাস", Unit: "১০ গ্রাম", Price: "২৮০ টাকা" },
+        { Name: "বেগুন বীজ", Variety: "তাল বেগুন / কাজলা", Unit: "১০ গ্রাম", Price: "১১০ টাকা" }
+      ],
+      Pesticides: [
+        { Name: "ভিরতাকো ৪০ ডব্লিউজি", Unit: "১০ গ্রাম", Price: "১৪৫ টাকা", When_Needed: "ধানের মাজরা পোকা ও পাতা মোড়ানো পোকার আক্রমণ দেখা দিলে।", Usage: "প্রতি ১০ লিটার পানিতে ৩-৪ গ্রাম মিশিয়ে বিকেলে ভালোভাবে স্প্রে করুন।" },
+        { Name: "থিওভিট ৮০ ডব্লিউজি", Unit: "১ কেজি", Price: "৩২০ টাকা", When_Needed: "ছত্রাকজনিত রোগ, পাউডারি মিলডিউ ও সালফারের ঘাটতিতে পাতা হলুদ হলে।", Usage: "প্রতি লিটার পানিতে ২ গ্রাম থিওভিট মিশিয়ে স্প্রে করুন। কড়া রোদে স্প্রে করবেন না।" },
+        { Name: "কার্বোফুরান ৫জি", Unit: "১ কেজি", Price: "১৭৫ টাকা", When_Needed: "ধান ও সবজির মাটিস্থ পোকা এবং মাজরা পোকা দমনে।", Usage: "জমিতে ছিপছিপে পানি থাকা অবস্থায় সারির সাথে মিশিয়ে প্রয়োগ করুন।" },
+        { Name: "সাইপারমেথ্রিন ১০ ইসি", Unit: "১০০ মিলি", Price: "১৩০ টাকা", When_Needed: "সবজির ফল ও ডগা ছিদ্রকারী পোকা এবং লেদা পোকা দমনে।", Usage: "প্রতি লিটার পানিতে ১ মিলি মিশিয়ে বিকেল বেলা স্প্রে করুন।" },
+        { Name: "অ্যামিস্টার টপ", Unit: "১০০ মিলি", Price: "৩৯০ টাকা", When_Needed: "ধানের খোলপোড়া, ব্লাস্ট এবং সবজির পাতা দাগ রোগ প্রতিরোধে।", Usage: "প্রতি লিটার পানিতে ১ মিলি মিশিয়ে সম্পূর্ণ গাছ ভিজিয়ে স্প্রে করুন।" }
+      ],
+      Advice: [
+        { Crop_Problem: "ধানের পাতা পোড়া বা ব্লাস্ট রোগ", Cause: "অতিরিক্ত ইউরিয়া সার প্রয়োগ, রাতে ঠান্ডা ও দিনে গরম আবহাওয়া এবং ছত্রাকের সংক্রমণ।", Solution: "জমিতে ইউরিয়া সার সাময়িক বন্ধ রাখুন, পটাশ সার দিন এবং ট্রাইসাইক্লাজল বা অ্যামিস্টার টপ গ্রুপের ছত্রাকনাশক সঠিক মাত্রায় স্প্রে করুন।" },
+        { Crop_Problem: "আলু ও টমেটোর পাতা পচা (মড়ক)", Cause: "কুয়াশাচ্ছন্ন মেঘলা আবহাওয়া ও অতিরিক্ত আর্দ্রতার কারণে ছত্রাক আক্রমণ।", Solution: "আক্রান্ত পাতা তুলে ফেলুন এবং ম্যানকোজেব + মেটালাক্সিল গ্রুপের ছত্রাকনাশক প্রতি লিটার পানিতে ২ গ্রাম মিশিয়ে স্প্রে করুন।" },
+        { Crop_Problem: "ভুট্টার ফল আর্মিওয়ার্ম (পাতা ছিদ্রকারী পোকা)", Cause: "কচি গাছের মোচায় পোকার লার্ভা প্রবেশ করে পাতা ও কাণ্ড খেয়ে ফেলে।", Solution: "আক্রান্ত গাছের ডিম/লার্ভা বাছাই করুন এবং এমামেকটিন বেনজোয়েট বা স্পাইনোসাড গ্রুপের কীটনাশক অনুমোদিত মাত্রায় প্রয়োগ করুন।" }
+      ],
+      Telecom: [
+        { Service_Name: "বিদ্যুৎ বিল গ্রহণ", Type: "প্রিপেইড ও পোস্টপেইড", Info: "পল্লী বিদ্যুৎ ও অন্যান্য বিদ্যুৎ বিল তাৎক্ষণিক জমা নেওয়া হয় এবং রিসিট/SMS নিশ্চিত করা হয়।" },
+        { Service_Name: "বিকাশ (bKash)", Type: "টাকা পাঠানো ও গ্রহণ", Info: "ক্যাশ ইন, ক্যাশ আউট, সেন্ড মানি ও মার্চেন্ট পেমেন্ট সেবা সার্বক্ষণিক চালু আছে।" },
+        { Service_Name: "নগদ (Nagad)", Type: "টাকা পাঠানো ও গ্রহণ", Info: "দ্রুত ক্যাশ ইন, ক্যাশ আউট ও সরকারি ভাতা/উপবৃত্তির টাকা উত্তোলনের সুবিধা।" },
+        { Service_Name: "রকেট (Rocket)", Type: "টাকা পাঠানো ও গ্রহণ", Info: "ডাচ-বাংলা রকেট অ্যাকাউন্টে টাকা পাঠানো, ক্যাশ আউট ও বিল পরিশোধ সেবা।" },
+        { Service_Name: "উপায় (Upay)", Type: "টাকা পাঠানো ও গ্রহণ", Info: "উপায় অ্যাকাউন্টে টাকা পাঠানো, গ্রহণ ও মোবাইল রিচার্জ সুবিধা।" },
+        { Service_Name: "সিম বিক্রয়", Type: "নতুন সিম ও রিচার্জ", Info: "গ্রামীণফোন, রবি, এয়ারটেল ও বাংলালিংক নতুন সিম বিক্রয় এবং সব অপারেটরে মিনিট/এমবি রিচার্জ।" },
+        { Service_Name: "অনলাইনে অন্যান্য টুকিটাকি কাজ", Type: "ডিজিটাল সেবা", Info: "চাকরি ও ভর্তি আবেদন, জন্ম নিবন্ধন/এনআইডি কপি, প্রিন্ট, স্ক্যান ও বিভিন্ন অনলাইন ফর্ম পূরণ।" }
+      ],
+      Settings_Contact: [
+        {
+          Phone: "01700000000",
+          SMS: "01700000000",
+          WhatsApp: "8801700000000",
+          Messenger: "https://m.me/",
+          Notice: "স্বাগতম! আমাদের দোকানে ন্যায্য মূল্যে সার, উন্নত জাতের ধান-ভুট্টা ও সবজি বীজ, কীটনাশক এবং বিকাশ-নগদ-রকেট-উপায় ও বিদ্যুৎ বিল সেবা পাওয়া যায়।"
+        }
+      ]
+    };
+
+    let sheetStore = JSON.parse(localStorage.getItem("arafat_sheet_store_v4")) || JSON.parse(JSON.stringify(fallbackData));
+    let quickNotes = JSON.parse(localStorage.getItem("arafat_notes_v4")) || [
+      { id: 1, text: "ইউরিয়া ও ডিএপি সারের দর যাচাই", done: false },
+      { id: 2, text: "বিদ্যুৎ বিলের কপি সাথে নিতে হবে", done: false }
+    ];
+    let currentAgroCategory = "all";
+    let searchableItems = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("arafat_theme_v4") || "green";
+      const savedScale = parseFloat(localStorage.getItem("arafat_font_scale_v4")) || 1;
+      const savedFontKey = localStorage.getItem("arafat_font_key_v4") || "medium";
+
+      applyTheme(savedTheme, false);
+      applyFontScale(savedScale, savedFontKey, false);
+      renderAllSections();
+      renderQuickNotes();
+      updateActiveNav("home");
+
+      document.getElementById("openMenuBtn").addEventListener("click", () => {
+        document.getElementById("menuDrawerOverlay").classList.remove("hidden");
+      });
+      document.getElementById("openGearBtn").addEventListener("click", () => {
+        document.getElementById("gearDrawerOverlay").classList.remove("hidden");
+      });
+
+      // স্বয়ংক্রিয়ভাবে ব্যাকগ্রাউন্ডে Google Sheet থেকে তথ্য লোড করা
+      syncAllFromSheet(false);
+    });
+
+    function getTabCsvUrl(key, tabName) {
+      const customUrl = (SHEET_CONFIG[key] || "").trim();
+      if (customUrl) {
+        const sep = customUrl.includes("?") ? "&" : "?";
+        return `${customUrl}${sep}_t=${Date.now()}`;
+      }
+      const id = (SHEET_CONFIG.sheetId || "").trim();
+      if (id) {
+        return `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}&_t=${Date.now()}`;
+      }
+      return "";
+    }
+
+    function parseCsv(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const char = csvText[i];
+        const nextChar = csvText[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            currentVal += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          currentRow.push(currentVal.trim());
+          currentVal = "";
+        } else if ((char === "\r" || char === "\n") && !inQuotes) {
+          if (char === "\r" && nextChar === "\n") i++;
+          currentRow.push(currentVal.trim());
+          if (currentRow.some(cell => cell !== "")) rows.push(currentRow);
+          currentRow = [];
+          currentVal = "";
+        } else {
+          currentVal += char;
+        }
+      }
+      if (currentVal !== "" || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        if (currentRow.some(cell => cell !== "")) rows.push(currentRow);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = r[idx] !== undefined ? r[idx] : "";
+        });
+        return obj;
+      });
+    }
+
+    async function syncAllFromSheet(notify = true) {
+      const icon = document.getElementById("refreshIcon");
+      if (icon) icon.classList.add("fa-spin");
+      setSyncStatus("loading", "সর্বশেষ তথ্য আপডেট হচ্ছে...");
+
+      try {
+        const results = await Promise.all(
+          TAB_MAPPING.map(async ({ key, tabName }) => {
+            const url = getTabCsvUrl(key, tabName);
+            if (!url) return { tabName, rows: [] };
+            const response = await fetch(url, { cache: "no-store" });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const text = await response.text();
+            if (text.trim().startsWith("<!DOCTYPE html") || text.includes("accounts.google.com")) {
+              throw new Error("Sheet not published yet");
+            }
+            return { tabName, rows: parseCsv(text) };
+          })
+        );
+
+        let updatedCount = 0;
+        results.forEach(({ tabName, rows }) => {
+          if (rows && rows.length > 0) {
+            sheetStore[tabName] = rows;
+            updatedCount++;
+          }
+        });
+
+        if (updatedCount > 0) {
+          localStorage.setItem("arafat_sheet_store_v4", JSON.stringify(sheetStore));
+          renderAllSections();
+          const nowTime = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+          setSyncStatus("live", `সর্বশেষ আপডেট সম্পন্ন • ${nowTime}`);
+          if (notify) showToast("সর্বশেষ বাজার দর ও তথ্য আপডেট হয়েছে!");
+        } else {
+          renderAllSections();
+          setSyncStatus("live", "সর্বশেষ বাজার দর ও তথ্য সক্রিয়");
+          if (notify) showToast("তথ্য হালনাগাদ রয়েছে");
+        }
+      } catch (err) {
+        renderAllSections();
+        setSyncStatus("live", "সর্বশেষ সংরক্ষিত তথ্য দেখানো হচ্ছে");
+        if (notify) showToast("সর্বশেষ সংরক্ষিত তথ্য লোড হয়েছে");
+      } finally {
+        if (icon) icon.classList.remove("fa-spin");
+      }
+    }
+
+    function setSyncStatus(state, text) {
+      const dot = document.getElementById("syncStatusDot");
+      const label = document.getElementById("syncStatusText");
+      if (label) label.textContent = text;
+      if (dot) {
+        dot.className = "w-2.5 h-2.5 rounded-full inline-block shrink-0 " +
+          (state === "loading" ? "bg-amber-400 animate-pulse" : "bg-emerald-500");
+      }
+    }
+
+    function renderAllSections() {
+      buildSearchIndex();
+      renderAgroSection();
+      renderTelecomSection();
+      renderContactAndNotice();
+    }
+
+    function buildSearchIndex() {
+      searchableItems = [];
+      (sheetStore.Fertilizers || []).forEach((item, idx) => {
+        searchableItems.push({
+          cat: "সার",
+          title: item.Name,
+          meta: `প্রতি কেজি দর: ${item.Price_Per_Kg}`,
+          sub: item.Details || "",
+          action: () => openFertilizerModal(idx)
+        });
+      });
+      (sheetStore.Rice_Seeds || []).forEach((item, idx) => {
+        searchableItems.push({
+          cat: "ধান বীজ",
+          title: item.Variety,
+          meta: `${item.Unit || ""} • মূল্য: ${item.Price}`,
+          sub: item.Details || "",
+          action: () => openSeedModal("Rice_Seeds", idx, "ধান বীজ")
+        });
+      });
+      (sheetStore.Corn_Seeds || []).forEach((item, idx) => {
+        searchableItems.push({
+          cat: "ভুট্টা বীজ",
+          title: item.Variety,
+          meta: `${item.Unit || ""} • মূল্য: ${item.Price}`,
+          sub: `${item.Soil_Season || ""} ${item.Details || ""}`,
+          action: () => openCornModal(idx)
+        });
+      });
+      (sheetStore.Veg_Seeds || []).forEach((item, idx) => {
+        searchableItems.push({
+          cat: "সবজি বীজ",
+          title: `${item.Name} (${item.Variety || ""})`,
+          meta: `${item.Unit || ""} • মূল্য: ${item.Price}`,
+          sub: "",
+          action: () => openSeedModal("Veg_Seeds", idx, "শাক-সবজির বীজ")
+        });
+      });
+      (sheetStore.Pesticides || []).forEach((item, idx) => {
+        searchableItems.push({
+          cat: "কীটনাশক",
+          title: item.Name,
+          meta: `${item.Unit || ""} • মূল্য: ${item.Price}`,
+          sub: `${item.When_Needed || ""} ${item.Usage || ""}`,
+          action: () => openPesticideModal(idx)
+        });
+      });
+      (sheetStore.Advice || []).forEach((item) => {
+        searchableItems.push({
+          cat: "কৃষি পরামর্শ",
+          title: item.Crop_Problem,
+          meta: "রোগ ও সমাধান",
+          sub: `${item.Cause || ""} ${item.Solution || ""}`,
+          action: () => selectAgroCategory("advice")
+        });
+      });
+    }
+
+    function selectAgroCategory(cat) {
+      currentAgroCategory = cat;
+      const backBtn = document.getElementById("agroBackBtn");
+      if (cat === "all") {
+        backBtn.classList.add("hidden");
+      } else {
+        backBtn.classList.remove("hidden");
+      }
+
+      document.querySelectorAll(".agro-pill").forEach(btn => {
+        if (btn.dataset.pill === cat) {
+          btn.classList.remove("app-card");
+          btn.classList.add("btn-accent");
+        } else {
+          btn.classList.remove("btn-accent");
+          btn.classList.add("app-card");
+        }
+      });
+
+      document.querySelectorAll(".agro-cat-card").forEach(card => {
+        if (card.dataset.cat === cat) {
+          card.classList.add("ring-2", "ring-emerald-500");
+        } else {
+          card.classList.remove("ring-2", "ring-emerald-500");
+        }
+      });
+
+      renderAgroSection();
+    }
+
+    function renderAgroSection() {
+      const container = document.getElementById("agroDynamicContainer");
+      const showAll = currentAgroCategory === "all";
+      let html = "";
+
+      // 1. সার
+      if (showAll || currentAgroCategory === "fertilizers") {
+        const items = sheetStore.Fertilizers || [];
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-title flex items-center gap-2">
+                <i class="fa-solid fa-sack-xmark text-emerald-600"></i>
+                <span>সার তালিকা (প্রতি কেজি দরসহ)</span>
+              </h3>
+              <span class="text-xs text-muted-custom">${items.length}টি আইটেম</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${items.map((f, idx) => `
+                <div class="app-card rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h4 class="font-bold text-sm sm:text-base text-title truncate">${escapeHtml(f.Name)}</h4>
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold app-soft">${escapeHtml(f.Status || "মজুদ আছে")}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-emerald-600 mt-1">প্রতি কেজি দর: ${escapeHtml(f.Price_Per_Kg)}</p>
+                  </div>
+                  <button type="button" onclick="openFertilizerModal(${idx})" class="btn-accent px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 shadow-xs active:scale-95 transition">
+                    বিস্তারিত
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. ধান বীজ
+      if (showAll || currentAgroCategory === "riceSeeds") {
+        const items = sheetStore.Rice_Seeds || [];
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-title flex items-center gap-2">
+                <i class="fa-solid fa-seedling text-amber-600"></i>
+                <span>ধান বীজ (বিভিন্ন জাত ও দাম)</span>
+              </h3>
+              <span class="text-xs text-muted-custom">${items.length}টি জাত</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${items.map((r, idx) => `
+                <div class="app-card rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs">
+                  <div class="min-w-0">
+                    <h4 class="font-bold text-sm sm:text-base text-title">${escapeHtml(r.Variety)}</h4>
+                    <p class="text-xs text-muted-custom">${escapeHtml(r.Unit || "")}</p>
+                    <p class="text-xs sm:text-sm font-bold text-emerald-600 mt-0.5">মূল্য: ${escapeHtml(r.Price)}</p>
+                  </div>
+                  <button type="button" onclick="openSeedModal('Rice_Seeds', ${idx}, 'ধান বীজ')" class="app-soft px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 hover:opacity-85 transition">
+                    বিস্তারিত
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. ভুট্টা বীজ
+      if (showAll || currentAgroCategory === "cornSeeds") {
+        const items = sheetStore.Corn_Seeds || [];
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-title flex items-center gap-2">
+                <i class="fa-solid fa-spa text-yellow-600"></i>
+                <span>ভুট্টা বীজ (জাত, দাম ও বিস্তারিত)</span>
+              </h3>
+              <span class="text-xs text-muted-custom">${items.length}টি জাত</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${items.map((c, idx) => `
+                <div class="app-card rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs">
+                  <div class="min-w-0">
+                    <h4 class="font-bold text-sm sm:text-base text-title">${escapeHtml(c.Variety)}</h4>
+                    <p class="text-xs text-muted-custom">${escapeHtml(c.Unit || "")}</p>
+                    <p class="text-xs sm:text-sm font-bold text-emerald-600 mt-0.5">মূল্য: ${escapeHtml(c.Price)}</p>
+                  </div>
+                  <button type="button" onclick="openCornModal(${idx})" class="btn-accent px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 shadow-xs active:scale-95 transition">
+                    বিস্তারিত
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // 4. শাক-সবজির বীজ
+      if (showAll || currentAgroCategory === "vegSeeds") {
+        const items = sheetStore.Veg_Seeds || [];
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-title flex items-center gap-2">
+                <i class="fa-solid fa-carrot text-lime-600"></i>
+                <span>শাক-সবজির বীজ</span>
+              </h3>
+              <span class="text-xs text-muted-custom">${items.length}টি আইটেম</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${items.map((v) => `
+                <div class="app-card rounded-2xl p-3.5 flex items-center justify-between gap-2 shadow-xs">
+                  <div class="min-w-0">
+                    <h4 class="font-bold text-sm text-title truncate">${escapeHtml(v.Name)}</h4>
+                    <p class="text-xs text-muted-custom">${escapeHtml(v.Variety || "")} • ${escapeHtml(v.Unit || "")}</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-xl app-soft text-xs font-bold shrink-0">${escapeHtml(v.Price)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // 5. কীটনাশক
+      if (showAll || currentAgroCategory === "pesticides") {
+        const items = sheetStore.Pesticides || [];
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-title flex items-center gap-2">
+                <i class="fa-solid fa-spray-can-sparkles text-rose-600"></i>
+                <span>কীটনাশক (দাম, প্রয়োজনীয়তা ও ব্যবহার বিধি)</span>
+              </h3>
+              <span class="text-xs text-muted-custom">${items.length}টি আইটেম</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${items.map((p, idx) => `
+                <div class="app-card rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs">
+                  <div class="min-w-0">
+                    <h4 class="font-bold text-sm sm:text-base text-title">${escapeHtml(p.Name)}</h4>
+                    <p class="text-xs text-muted-custom">পরিমাণ: ${escapeHtml(p.Unit || "")}</p>
+                    <p class="text-xs sm:text-sm font-bold text-emerald-600 mt-0.5">মূল্য: ${escapeHtml(p.Price)}</p>
+                  </div>
+                  <button type="button" onclick="openPesticideModal(${idx})" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0 shadow-xs active:scale-95 transition">
+                    প্রয়োজনীয়তা
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // 6. কৃষি পরামর্শ
+      if (showAll || currentAgroCategory === "advice") {
+        const items = sheetStore.Advice || [];
+        html += `
+          <div id="adviceBlock" class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-title flex items-center gap-2">
+                <i class="fa-solid fa-stethoscope text-teal-600"></i>
+                <span>কৃষি পরামর্শ (রোগ, কারণ ও সমাধান)</span>
+              </h3>
+              <span class="text-xs text-muted-custom">${items.length}টি পরামর্শ</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${items.map((a) => `
+                <div class="app-card rounded-2xl p-4 space-y-2 shadow-xs">
+                  <div class="flex items-start gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/15 text-teal-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="fa-solid fa-leaf text-xs"></i>
+                    </span>
+                    <h4 class="font-bold text-sm sm:text-base text-title">${escapeHtml(a.Crop_Problem)}</h4>
+                  </div>
+                  <div class="text-xs sm:text-sm space-y-1.5 pl-1">
+                    <p><span class="font-bold text-amber-600">সম্ভাব্য কারণ:</span> ${escapeHtml(a.Cause)}</p>
+                    <p><span class="font-bold text-emerald-600">সমাধান ও উপযুক্ত ঔষধ:</span> ${escapeHtml(a.Solution)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <p class="text-[11px] text-muted-custom bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">
+              <i class="fa-solid fa-circle-info text-amber-600 mr-1"></i>
+              সতর্কতা: যেকোনো বালাইনাশক বা সার প্রয়োগের আগে ফসলের বর্তমান অবস্থা অনুযায়ী প্যাকেটের নির্দেশনা ও স্থানীয় কৃষি কর্মকর্তার পরামর্শ যাচাই করে নিন।
+            </p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderTelecomSection() {
+      const grid = document.getElementById("telecomServicesGrid");
+      const items = sheetStore.Telecom || [];
+      const iconMap = [
+        { icon: "fa-bolt", color: "bg-amber-500/15 text-amber-600" },
+        { icon: "fa-paper-plane", color: "bg-pink-500/15 text-pink-600" },
+        { icon: "fa-wallet", color: "bg-orange-500/15 text-orange-600" },
+        { icon: "fa-money-bill-transfer", color: "bg-purple-500/15 text-purple-600" },
+        { icon: "fa-coins", color: "bg-yellow-500/15 text-yellow-600" },
+        { icon: "fa-sim-card", color: "bg-sky-500/15 text-sky-600" },
+        { icon: "fa-globe", color: "bg-emerald-500/15 text-emerald-600" }
+      ];
+
+      grid.innerHTML = items.map((t, idx) => {
+        const style = iconMap[idx % iconMap.length];
+        return `
+          <div onclick="openTelecomModal(${idx})" class="cursor-pointer app-card rounded-2xl p-4 flex items-start gap-3 hover:shadow-md active:scale-[0.99] transition">
+            <span class="w-11 h-11 rounded-2xl ${style.color} flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid ${style.icon}"></i>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-sm sm:text-base text-title truncate">${escapeHtml(t.Service_Name)}</h4>
+                <i class="fa-solid fa-chevron-right text-xs text-muted-custom"></i>
+              </div>
+              <span class="inline-block text-[11px] font-semibold app-soft px-2 py-0.5 rounded-full mt-0.5">${escapeHtml(t.Type || "")}</span>
+              <p class="text-xs text-muted-custom mt-1.5 line-clamp-2">${escapeHtml(t.Info || "")}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderContactAndNotice() {
+      const c = (sheetStore.Settings_Contact && sheetStore.Settings_Contact[0]) || fallbackData.Settings_Contact[0];
+      const phone = (c.Phone || "01700000000").trim();
+      const sms = (c.SMS || phone).trim();
+      const wa = (c.WhatsApp || "8801700000000").replace(/[^0-9]/g, "");
+      const messenger = (c.Messenger || "https://m.me/").trim();
+      const notice = (c.Notice || "").trim();
+
+      document.getElementById("displayPhoneBadge").textContent = phone;
+      document.getElementById("btnCall").href = `tel:${phone}`;
+      document.getElementById("btnSms").href = `sms:${sms}`;
+      document.getElementById("btnWhatsapp").href = `https://wa.me/${wa}`;
+      document.getElementById("btnMessenger").href = messenger;
+
+      if (notice) {
+        document.getElementById("shopNoticeText").textContent = notice;
+      }
+    }
+
+    // Detail Modals
+    function openFertilizerModal(idx) {
+      const item = sheetStore.Fertilizers[idx];
+      if (!item) return;
+      showDetailModal(
+        "সারের বিস্তারিত তথ্য",
+        item.Name,
+        `প্রতি কেজি দর: ${item.Price_Per_Kg} • ${item.Status || "মজুদ আছে"}`,
+        `<div class="app-soft p-3.5 rounded-2xl border border-custom">
+          <p class="font-bold text-title mb-1">ব্যবহার ও কার্যকারিতা:</p>
+          <p>${escapeHtml(item.Details || "বিস্তারিত তথ্যের জন্য দোকানে যোগাযোগ করুন।")}</p>
+        </div>`,
+        `আসসালামু আলাইকুম, আমি "${item.Name}" (দর: ${item.Price_Per_Kg}) সম্পর্কে জানতে চাই।`
+      );
+    }
+
+    function openSeedModal(tabKey, idx, label) {
+      const item = sheetStore[tabKey][idx];
+      if (!item) return;
+      showDetailModal(
+        label,
+        item.Variety || item.Name,
+        `${item.Unit || ""} • মূল্য: ${item.Price}`,
+        `<div class="app-soft p-3.5 rounded-2xl border border-custom">
+          <p class="font-bold text-title mb-1">বৈশিষ্ট্য ও তথ্য:</p>
+          <p>${escapeHtml(item.Details || "উন্নত মানের বীজ। বিস্তারিত জানতে যোগাযোগ করুন।")}</p>
+        </div>`,
+        `আসসালামু আলাইকুম, আমি "${item.Variety || item.Name}" বীজ সম্পর্কে জানতে চাই।`
+      );
+    }
+
+    function openCornModal(idx) {
+      const item = sheetStore.Corn_Seeds[idx];
+      if (!item) return;
+      showDetailModal(
+        "ভুট্টা বীজের বিস্তারিত",
+        item.Variety,
+        `${item.Unit || ""} • মূল্য: ${item.Price}`,
+        `<div class="space-y-2.5">
+          <div class="app-soft p-3.5 rounded-2xl border border-custom">
+            <p class="font-bold text-title mb-1"><i class="fa-solid fa-sun text-amber-600 mr-1"></i> উপযুক্ত মাটি ও মৌসুম:</p>
+            <p>${escapeHtml(item.Soil_Season || "দো-আঁশ মাটি ও রবি/খরিপ মৌসুম")}</p>
+          </div>
+          <div class="app-soft p-3.5 rounded-2xl border border-custom">
+            <p class="font-bold text-title mb-1"><i class="fa-solid fa-seedling text-emerald-600 mr-1"></i> রোপণ পদ্ধতি ও বৈশিষ্ট্য:</p>
+            <p>${escapeHtml(item.Details || "")}</p>
+          </div>
+        </div>`,
+        `আসসালামু আলাইকুম, আমি ভুট্টা বীজ "${item.Variety}" সম্পর্কে জানতে চাই।`
+      );
+    }
+
+    function openPesticideModal(idx) {
+      const item = sheetStore.Pesticides[idx];
+      if (!item) return;
+      showDetailModal(
+        "কীটনাশকের প্রয়োজনীয়তা ও ব্যবহার বিধি",
+        item.Name,
+        `পরিমাণ: ${item.Unit || ""} • মূল্য: ${item.Price}`,
+        `<div class="space-y-2.5">
+          <div class="app-soft p-3.5 rounded-2xl border border-custom">
+            <p class="font-bold text-rose-600 mb-1"><i class="fa-solid fa-bug mr-1"></i> কখন প্রয়োজন হয়:</p>
+            <p>${escapeHtml(item.When_Needed || "")}</p>
+          </div>
+          <div class="app-soft p-3.5 rounded-2xl border border-custom">
+            <p class="font-bold text-emerald-600 mb-1"><i class="fa-solid fa-spray-can mr-1"></i> ব্যবহার বিধি:</p>
+            <p>${escapeHtml(item.Usage || "")}</p>
+          </div>
+          <p class="text-xs text-muted-custom bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20">
+            সতর্কতা: ব্যবহারের পূর্বে বোতল বা প্যাকেটের গায়ে লেখা নির্দেশনা ও সঠিক মাত্রা যাচাই করুন।
+          </p>
+        </div>`,
+        `আসসালামু আলাইকুম, আমি "${item.Name}" কীটনাশক সম্পর্কে জানতে চাই।`
+      );
+    }
+
+    function openTelecomModal(idx) {
+      const item = sheetStore.Telecom[idx];
+      if (!item) return;
+      showDetailModal(
+        "আরাফাত টেলিকম সেবা",
+        item.Service_Name,
+        item.Type || "",
+        `<div class="app-soft p-3.5 rounded-2xl border border-custom">
+          <p class="font-bold text-title mb-1">সেবার বিবরণ ও নিয়মাবলি:</p>
+          <p>${escapeHtml(item.Info || "")}</p>
+        </div>`,
+        `আসসালামু আলাইকুম, আমি আরাফাত টেলিকমের "${item.Service_Name}" সেবাটি নিতে চাই।`
+      );
+    }
+
+    function showDetailModal(badge, title, subtitle, bodyHtml, waMessage) {
+      const c = (sheetStore.Settings_Contact && sheetStore.Settings_Contact[0]) || fallbackData.Settings_Contact[0];
+      const wa = (c.WhatsApp || "8801700000000").replace(/[^0-9]/g, "");
+
+      document.getElementById("modalBadge").textContent = badge;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSubtitle").textContent = subtitle;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      document.getElementById("modalOrderWa").href = `https://wa.me/${wa}?text=${encodeURIComponent(waMessage)}`;
+      document.getElementById("detailModalOverlay").classList.remove("hidden");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModalOverlay").classList.add("hidden");
+    }
+
+    // Search
+    function handleGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const section = document.getElementById("searchResultsSection");
+      const container = document.getElementById("searchResultsContainer");
+
+      if (!q) {
+        clearBtn.classList.add("hidden");
+        section.classList.add("hidden");
+        return;
+      }
+
+      clearBtn.classList.remove("hidden");
+      section.classList.remove("hidden");
+
+      const matches = searchableItems.filter(item =>
+        (item.title && item.title.toLowerCase().includes(q)) ||
+        (item.cat && item.cat.toLowerCase().includes(q)) ||
+        (item.sub && item.sub.toLowerCase().includes(q))
+      );
+
+      document.getElementById("searchCount").textContent = matches.length;
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="app-card rounded-2xl p-4 text-xs sm:text-sm text-muted-custom col-span-full text-center">কোনো মিল পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</div>`;
+        return;
+      }
+
+      container.innerHTML = matches.map((m, i) => `
+        <div onclick="triggerSearchItem(${i})" class="cursor-pointer app-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:shadow-md transition">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full app-soft">${escapeHtml(m.cat)}</span>
+            <h4 class="font-bold text-sm text-title mt-1 truncate">${escapeHtml(m.title)}</h4>
+            <p class="text-xs text-muted-custom truncate">${escapeHtml(m.meta)}</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs text-emerald-600 shrink-0"></i>
+        </div>
+      `).join("");
+
+      window._currentSearchMatches = matches;
+    }
+
+    function triggerSearchItem(index) {
+      const item = window._currentSearchMatches && window._currentSearchMatches[index];
+      if (item && typeof item.action === "function") item.action();
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById("globalSearchInput").value = "";
+      handleGlobalSearch("");
+    }
+
+    // Navigation & Drawers
+    function navigateTo(target) {
+      updateActiveNav(target);
+      if (target === "home") {
+        selectAgroCategory("all");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (target === "agro") {
+        document.getElementById("agroSection").scrollIntoView({ behavior: "smooth" });
+      } else if (target === "advice") {
+        selectAgroCategory("advice");
+        document.getElementById("agroSection").scrollIntoView({ behavior: "smooth" });
+      } else if (target === "telecom") {
+        document.getElementById("telecomSection").scrollIntoView({ behavior: "smooth" });
+      } else if (target === "contact") {
+        document.getElementById("contactSection").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function updateActiveNav(target) {
+      document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+        if (btn.dataset.target === target) {
+          btn.classList.remove("text-muted-custom", "font-semibold");
+          btn.classList.add("text-title", "font-bold");
+        } else {
+          btn.classList.remove("text-title", "font-bold");
+          btn.classList.add("text-muted-custom", "font-semibold");
+        }
+      });
+    }
+
+    function closeMenuDrawer() {
+      document.getElementById("menuDrawerOverlay").classList.add("hidden");
+    }
+
+    function closeGearDrawer() {
+      document.getElementById("gearDrawerOverlay").classList.add("hidden");
+    }
+
+    // Gear Settings: Theme, Font, টুকিটাকি
+    function applyTheme(themeName, notify = true) {
+      document.body.classList.remove("theme-green", "theme-light", "theme-dark");
+      document.body.classList.add("theme-" + themeName);
+      localStorage.setItem("arafat_theme_v4", themeName);
+
+      document.querySelectorAll(".theme-choice").forEach(btn => {
+        btn.classList.remove("ring-2", "ring-emerald-500", "app-soft");
+      });
+      const active = document.getElementById("themeBtn-" + themeName);
+      if (active) active.classList.add("ring-2", "ring-emerald-500", "app-soft");
+      if (notify) showToast("থিম পরিবর্তন হয়েছে");
+    }
+
+    function applyFontScale(scale, key, notify = true) {
+      document.documentElement.style.setProperty("--font-scale", scale);
+      localStorage.setItem("arafat_font_scale_v4", scale);
+      localStorage.setItem("arafat_font_key_v4", key);
+
+      document.querySelectorAll(".font-choice").forEach(btn => {
+        btn.classList.remove("btn-accent");
+      });
+      const active = document.getElementById("fontBtn-" + key);
+      if (active) active.classList.add("btn-accent");
+      if (notify) showToast("লেখার আকার পরিবর্তন হয়েছে");
+    }
+
+    function calculateQuickTotal() {
+      const qty = parseFloat(document.getElementById("calcQty").value) || 0;
+      const rate = parseFloat(document.getElementById("calcRate").value) || 0;
+      const total = (qty * rate).toFixed(2);
+      document.getElementById("calcTotalResult").textContent = `${total} টাকা`;
+    }
+
+    function renderQuickNotes() {
+      const list = document.getElementById("quickNotesList");
+      if (quickNotes.length === 0) {
+        list.innerHTML = `<li class="text-[11px] text-muted-custom text-center py-2">কোনো নোট নেই</li>`;
+        return;
+      }
+      list.innerHTML = quickNotes.map(n => `
+        <li class="app-card px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-xs">
+          <button type="button" onclick="toggleQuickNote(${n.id})" class="flex items-center gap-2 text-left flex-1 min-w-0">
+            <i class="fa-regular ${n.done ? "fa-square-check text-emerald-600" : "fa-square text-muted-custom"}"></i>
+            <span class="truncate ${n.done ? "line-through opacity-60" : ""}">${escapeHtml(n.text)}</span>
+          </button>
+          <button type="button" onclick="deleteQuickNote(${n.id})" class="text-rose-500 hover:text-rose-700 px-1">
+            <i class="fa-solid fa-trash-can text-[11px]"></i>
+          </button>
+        </li>
+      `).join("");
+    }
+
+    function addQuickNote() {
+      const input = document.getElementById("quickNoteInput");
+      const text = input.value.trim();
+      if (!text) return;
+      quickNotes.unshift({ id: Date.now(), text, done: false });
+      localStorage.setItem("arafat_notes_v4", JSON.stringify(quickNotes));
+      input.value = "";
+      renderQuickNotes();
+    }
+
+    function toggleQuickNote(id) {
+      quickNotes = quickNotes.map(n => n.id === id ? { ...n, done: !n.done } : n);
+      localStorage.setItem("arafat_notes_v4", JSON.stringify(quickNotes));
+      renderQuickNotes();
+    }
+
+    function deleteQuickNote(id) {
+      quickNotes = quickNotes.filter(n => n.id !== id);
+      localStorage.setItem("arafat_notes_v4", JSON.stringify(quickNotes));
+      renderQuickNotes();
+    }
+
+    function resetPersonalSettings() {
+      applyTheme("green", false);
+      applyFontScale(1, "medium", false);
+      quickNotes = [];
+      localStorage.setItem("arafat_notes_v4", JSON.stringify(quickNotes));
+      renderQuickNotes();
+      showToast("ব্যক্তিগত সেটিংস ও নোট রিসেট হয়েছে");
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
